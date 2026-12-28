@@ -11,6 +11,7 @@ import { TextInput } from '@astryxdesign/core/TextInput';
 import { Grid } from '@astryxdesign/core/Grid';
 import { VStack } from '@astryxdesign/core/VStack';
 import { theme } from './theme';
+import Background from './Background';
 
 const steps = [
   ['1. Copy', 'Copy a link from YouTube, Pinterest or any page.'],
@@ -42,6 +43,7 @@ export default function Page() {
 
   return (
     <Theme theme={theme} mode="light">
+      <Background />
       <Center axis="horizontal" padding={4}>
         <VStack gap={6} width="100%" maxWidth={640} paddingBlock={8}>
           <VStack gap={2} hAlign="center" className="rise">
