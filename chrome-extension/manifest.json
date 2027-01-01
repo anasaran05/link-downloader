@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Link Downloader",
+  "version": "1.0",
+  "description": "Save the video, or its transcript, of the tab you are on. Needs the Link Downloader app running on this Mac.",
+  "action": { "default_popup": "popup.html", "default_title": "Link Downloader" },
+  "permissions": ["activeTab"],
+  "host_permissions": ["http://localhost:4848/*"]
+}

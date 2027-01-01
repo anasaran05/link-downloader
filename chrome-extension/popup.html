@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Link Downloader</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1 class="logo">Link Downloader</h1>
+      <span class="badge">Local</span>
+    </header>
+
+    <section class="card">
+      <p class="label">Current tab</p>
+      <p id="page" class="page">Reading the tab...</p>
+    </section>
+
+    <section class="card">
+      <div class="field">
+        <label for="lang" class="label">Transcript language</label>
+        <select id="lang">
+          <option value="">Video's own language</option>
+          <option value="en">English</option>
+          <option value="ar">Arabic</option>
+          <option value="ur">Urdu</option>
+          <option value="hi">Hindi</option>
+          <option value="fr">French</option>
+          <option value="es">Spanish</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="transcript" class="btn primary">Get transcript</button>
+        <button id="video" class="btn ghost">Download video</button>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status"></p>
+    <p class="hint">Needs the Link Downloader app running on this Mac.</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

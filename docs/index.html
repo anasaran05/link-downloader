@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Link Downloader</title>
+<meta name="description" content="Paste a link and keep the video, image or transcript. Free, runs on your own Mac.">
+<style>
+  :root { color-scheme: light; --red: #c41230; --blue: #123a8f; --line: #dbe2f3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--blue); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px; }
+  h1, h2 { color: var(--red); line-height: 1.2; }
+  h1 { font-size: 2.5rem; margin: 0 0 8px; }
+  h2 { margin: 48px 0 12px; }
+  a { color: var(--red); }
+  .hero { text-align: center; }
+  .btn { display: inline-block; margin: 6px; padding: 12px 22px; border-radius: 10px; border: 2px solid var(--red); background: var(--red); color: #fff; font-weight: 600; text-decoration: none; }
+  .btn.alt { background: #fff; color: var(--red); }
+  img { display: block; width: 100%; height: auto; margin-top: 32px; border: 1px solid var(--line); border-radius: 14px; }
+  .flow { display: flex; align-items: stretch; gap: 8px; padding: 0; list-style: none; }
+  .flow li { flex: 1; border: 2px solid var(--blue); border-radius: 12px; padding: 14px; text-align: center; animation: rise .5s ease-out both; }
+  .flow li:nth-child(even) { border: 0; align-self: center; flex: 0; padding: 0; color: var(--red); font-size: 1.5rem; }
+  .flow li:nth-child(3) { animation-delay: .15s; }
+  .flow li:nth-child(5) { animation-delay: .3s; background: var(--blue); color: #fff; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  pre { background: var(--blue); color: #fff; padding: 16px; border-radius: 12px; overflow-x: auto; font-size: .85rem; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .9rem; }
+  @media (max-width: 560px) { .flow { flex-direction: column; } .flow li:nth-child(even) { transform: rotate(90deg); animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .flow li { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>Link Downloader</h1>
+    <p>Paste a link. Keep the video, image or transcript.<br>Free and open source. It runs on your own computer (tested on macOS).</p>
+    <a class="btn" href="https://github.com/anasaran05/link-downloader/archive/refs/heads/main.zip">Download the code</a>
+    <a class="btn alt" href="https://github.com/anasaran05/link-downloader">View on GitHub</a>
+    <img src="screenshot.png" alt="The app: a link box with Download and Get transcript buttons">
+  </header>
+
+  <h2>How it works</h2>
+  <ol class="flow">
+    <li>Copy a link from YouTube, Pinterest or another page</li><li aria-hidden="true">→</li>
+    <li>Paste it in the app on your computer</li><li aria-hidden="true">→</li>
+    <li>The file lands in your Downloads folder</li>
+  </ol>
+
+  <h2>Install</h2>
+  <p>You need <a href="https://nodejs.org">Node.js</a> and <a href="https://brew.sh">Homebrew</a>. Then run this in Terminal:</p>
+<pre>brew install yt-dlp ffmpeg
+git clone https://github.com/anasaran05/link-downloader.git
+cd link-downloader
+npm install
+npm run build &amp;&amp; npm start</pre>
+  <p>Open <code>http://localhost:4848</code> in your browser.</p>
+
+  <h2>Chrome extension</h2>
+  <p>Saves the video or transcript of the tab you are on. Start the app, open <code>chrome://extensions</code>, turn on Developer mode, press <b>Load unpacked</b> and choose the <code>chrome-extension</code> folder.</p>
+
+  <footer>Only download things you own or are allowed to save. MIT License.</footer>
+</main>
+</body>
+</html>

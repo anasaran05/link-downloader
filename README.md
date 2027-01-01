@@ -1,5 +1,7 @@
 # Link Downloader
 
+**Project page:** https://anasaran05.github.io/link-downloader/
+
 Paste a link from YouTube, Pinterest or elsewhere and save the video or image to your Downloads folder.
 It runs on your own computer (tested on macOS).
 
@@ -9,6 +11,7 @@ It runs on your own computer (tested on macOS).
 
 - Videos from YouTube and other sites that [yt-dlp](https://github.com/yt-dlp/yt-dlp) supports, saved as MP4
 - Images, such as Pinterest pins, and direct file links
+- Transcripts as a text file, from the video's own captions (a video without captions has none)
 - No size limit of its own: your free disk space is the limit
 - An interactive background that moves away from your mouse or finger, and stays still if your system asks for reduced motion
 
@@ -23,6 +26,10 @@ You need [Node.js](https://nodejs.org) and, on macOS, [Homebrew](https://brew.sh
     npm run build && npm start
 
 Then open http://localhost:4848.
+
+## Chrome extension
+
+Saves the video or transcript of the tab you are on. Start the app, open `chrome://extensions`, turn on Developer mode, press **Load unpacked** and choose the `chrome-extension` folder.
 
 ## How it works
 

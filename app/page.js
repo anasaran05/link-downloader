@@ -15,30 +15,30 @@ import Background from './Background';
 
 const steps = [
   ['1. Copy', 'Copy a link from YouTube, Pinterest or any page.'],
-  ['2. Paste', 'Put it in the box and press Download.'],
+  ['2. Paste', 'Put it in the box and press Download or Get transcript.'],
   ['3. Done', 'The file lands in your Downloads folder.'],
 ];
 
 export default function Page() {
   const [url, setUrl] = useState('');
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(null);
   const [result, setResult] = useState(null);
 
-  async function run() {
+  async function run(kind = 'media') {
     if (busy || !url.trim()) return;
-    setBusy(true);
+    setBusy(kind);
     setResult(null);
     try {
       const res = await fetch('/api/download', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ url }),
+        body: JSON.stringify({ url, kind }),
       });
       setResult(await res.json());
     } catch {
       setResult({ error: 'The app stopped responding. Check that it is still running.' });
     }
-    setBusy(false);
+    setBusy(null);
   }
 
   return (
@@ -48,13 +48,14 @@ export default function Page() {
         <VStack gap={6} width="100%" maxWidth={640} paddingBlock={8}>
           <VStack gap={2} hAlign="center" className="rise">
             <Heading level={1} type="display-2" color="accent" justify="center">Link Downloader</Heading>
-            <Text type="large" justify="center">Paste a link. Keep the video or image.</Text>
+            <Text type="large" justify="center">Paste a link. Keep the video, image or transcript.</Text>
           </VStack>
 
           <Card padding={5} elevation="med" className="rise rise-2">
             <VStack gap={3}>
-              <TextInput size="lg" type="url" label="Link" placeholder="https://youtube.com/watch?v=..." value={url} onChange={setUrl} onEnter={run} hasClear />
-              <Button size="lg" label={busy ? 'Downloading' : 'Download'} variant="primary" isLoading={busy} onClick={run} />
+              <TextInput size="lg" type="url" label="Link" placeholder="https://youtube.com/watch?v=..." value={url} onChange={setUrl} onEnter={() => run()} hasClear />
+              <Button size="lg" label={busy === 'media' ? 'Downloading' : 'Download'} variant="primary" isLoading={busy === 'media'} isDisabled={busy === 'transcript'} onClick={() => run()} />
+              <Button size="lg" label={busy === 'transcript' ? 'Getting transcript' : 'Get transcript'} variant="secondary" isLoading={busy === 'transcript'} isDisabled={busy === 'media'} onClick={() => run('transcript')} />
             </VStack>
           </Card>
 
